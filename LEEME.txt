@@ -1,0 +1,29 @@
+INA Evaluation Assistant v1.3 — prototype
+
+Start on Windows:
+1. Extract this ZIP.
+2. Open the INA_Evaluation_Mobile folder.
+3. Type cmd in the Explorer address bar.
+4. Run: py -m http.server 8000
+5. Open http://localhost:8000 in Chrome.
+
+Documents:
+- Word template: optional upload/reference only; automatic Word editing is not implemented.
+- Results PDF and Indicator Distribution PDF: both required. PDF.js extracts selectable text for review. It does NOT reliably detect green/red response colors or OCR scanned PDFs. Verify extracted text and mark each answer Correct/Incorrect manually.
+- Confirm/edit each question's indicator links before calculating.
+
+Scoring:
+- Indicator: all correct = ME; all incorrect = FME; mixed = P.
+- P5/P6 default to ME; change manually if needed.
+- Final result in this prototype: if any of P1/P2/P3 is ME, SATISFACTORY; otherwise NON-SATISFACTORY. Confirm this rule with the teacher before relying on it for future evaluations.
+
+Feedback:
+- Self-evaluation and Peer evaluation use first-person I.
+- Third-party evaluation uses He/She; select the pronoun.
+- Short beginner-level feedback, editable before copying.
+
+Limitations:
+- PDF.js is loaded from a CDN, so internet is needed to load the PDF reader on first use (and may be needed again if not cached).
+- PWA installation/offline use requires HTTPS hosting. This prototype is not yet a complete offline PDF/Word workflow.
+- Word upload is accepted as a reference but not parsed or filled yet.
+- Data is stored in this browser's local storage. Export backups regularly to move data to another device.
