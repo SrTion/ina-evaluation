@@ -1,21 +1,24 @@
-INA Evaluation Assistant v1.3 — prototype
+INA Evaluation Assistant v1.7
 
 Start on Windows:
 1. Extract this ZIP.
 2. Open the INA_Evaluation_Mobile folder.
 3. Type cmd in the Explorer address bar.
-4. Run: py -m http.server 8000
-5. Open http://localhost:8000 in Chrome.
+4. Run: py -m http.server 8002
+5. Open http://localhost:8002
 
 Documents:
 - Word template: optional upload/reference only; automatic Word editing is not implemented.
-- Results PDF and Indicator Distribution PDF: both required. PDF.js extracts selectable text for review. It does NOT reliably detect green/red response colors or OCR scanned PDFs. Verify extracted text and mark each answer Correct/Incorrect manually.
-- Confirm/edit each question's indicator links before calculating.
+- Results PDF and Indicator Distribution PDF: both required.
+- Questions and indicator relationships are now read from page 1 of the uploaded distribution PDF using the question rows and indicator checkmarks. The app stops and reports an error if the mapping cannot be read safely.
+- Sections 3, 4 and 5 remain hidden until both PDFs have been read successfully.
+- Review the extracted questions and indicator links before evaluating.
+- PDF text extraction does NOT reliably detect green/red answer colors or OCR scanned PDFs. Verify the extracted answer status and mark each answer manually as needed.
+- P5/P6 default to ME after the documents load and remain editable.
 
 Scoring:
 - Indicator: all correct = ME; all incorrect = FME; mixed = P.
-- P5/P6 default to ME; change manually if needed.
-- Final result in this prototype: if any of P1/P2/P3 is ME, SATISFACTORY; otherwise NON-SATISFACTORY. Confirm this rule with the teacher before relying on it for future evaluations.
+- Final result continues to use the current v1.6 rule for P1/P2/P3. Confirm the rule with the teacher before relying on it.
 
 Feedback:
 - Self-evaluation and Peer evaluation use first-person I.
@@ -23,7 +26,7 @@ Feedback:
 - Short beginner-level feedback, editable before copying.
 
 Limitations:
-- PDF.js is loaded from a CDN, so internet is needed to load the PDF reader on first use (and may be needed again if not cached).
-- PWA installation/offline use requires HTTPS hosting. This prototype is not yet a complete offline PDF/Word workflow.
+- PDF.js is loaded from a CDN, so internet is needed to load the PDF reader if it is not cached.
 - Word upload is accepted as a reference but not parsed or filled yet.
 - Data is stored in this browser's local storage. Export backups regularly to move data to another device.
+- For a different distribution PDF layout or a scanned PDF, the app may not be able to read the indicator map; it will show an error rather than silently use the old listening's map.
